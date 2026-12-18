@@ -1,0 +1,92 @@
+ru:
+  date:
+    formats:
+      default: "%d.%m.%Y"
+    month_names: [~, "январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"]
+    abbr_month_names: [~, "янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"]
+  time:
+    formats:
+      default: "%d.%m.%Y %H:%M"
+  activerecord:
+    models:
+      user: "Пользователь"
+      expense: "Расход"
+      income: "Доход"
+      category: "Категория"
+      account: "Счёт"
+      budget: "Бюджет"
+      merchant: "Контрагент"
+      tag: "Тег"
+      payment_method: "Способ оплаты"
+      currency: "Валюта"
+      role: "Роль"
+    attributes:
+      user:
+        name: "Имя"
+        email: "Email"
+        password: "Пароль"
+        password_confirmation: "Подтверждение пароля"
+      expense:
+        amount: "Сумма"
+        spent_on: "Дата"
+        description: "Описание"
+        category: "Категория"
+        category_id: "Категория"
+        account: "Счёт"
+        account_id: "Счёт"
+        payment_method: "Способ оплаты"
+        payment_method_id: "Способ оплаты"
+        merchant: "Контрагент / магазин"
+        merchant_id: "Контрагент / магазин"
+        currency: "Валюта"
+        currency_id: "Валюта"
+      income:
+        amount: "Сумма"
+        received_on: "Дата"
+        source: "Источник"
+        description: "Описание"
+        category: "Категория"
+        category_id: "Категория"
+        account: "Счёт"
+        account_id: "Счёт"
+        currency: "Валюта"
+        currency_id: "Валюта"
+      category:
+        name: "Название"
+        kind: "Тип"
+        color: "Цвет"
+      account:
+        name: "Название"
+        account_type: "Тип счёта"
+        balance: "Начальный баланс"
+        currency: "Валюта"
+        currency_id: "Валюта"
+      budget:
+        category: "Категория"
+        category_id: "Категория"
+        currency: "Валюта"
+        currency_id: "Валюта"
+        period_month: "Месяц"
+        limit_amount: "Лимит"
+      merchant:
+        name: "Название"
+      tag:
+        name: "Название"
+      payment_method:
+        name: "Название"
+        active: "Активен"
+    errors:
+      messages:
+        blank: "не может быть пустым"
+        taken: "уже используется"
+        too_short: "слишком короткое значение"
+        invalid: "имеет неверное значение"
+        greater_than: "должно быть больше %{count}"
+        confirmation: "не совпадает"
+        required: "должно быть выбрано"
+        not_a_number: "должно быть числом"
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: "не может быть пустым"
+      taken: "уже используется"

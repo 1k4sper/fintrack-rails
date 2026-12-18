@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinTrack</title>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">₽</span>
+        <span>FinTrack</span>
+      </div>
+      <div class="topbar-right">
+        <% if logged_in? %>
+          <span class="user-chip"><%= current_user.name %></span>
+          <%= button_to "Выйти", logout_path, method: :delete, class: "btn ghost small", form: { style: "display:inline" } %>
+        <% end %>
+      </div>
+    </header>
+
+    <aside class="sidenav">
+      <div class="nav-section">Основное</div>
+      <%= nav_link "Главная", dashboard_path, icon: "⌂" %>
+      <%= nav_link "Расходы", expenses_path, icon: "−" %>
+      <%= nav_link "Доходы", incomes_path, icon: "+" %>
+      <%= nav_link "Отчёты", reports_path, icon: "◔" %>
+
+      <div class="nav-section">Справочники</div>
+      <%= nav_link "Категории", categories_path, icon: "◷" %>
+      <%= nav_link "Счета", accounts_path, icon: "▤" %>
+      <%= nav_link "Бюджеты", budgets_path, icon: "◎" %>
+      <%= nav_link "Контрагенты", merchants_path, icon: "◦" %>
+      <%= nav_link "Теги", tags_path, icon: "#" %>
+      <%= nav_link "Способы оплаты", payment_methods_path, icon: "▣" %>
+    </aside>
+
+    <main class="content">
+      <% if notice.present? || alert.present? %>
+        <div class="flash-wrap">
+          <% if notice.present? %><div class="alert success"><%= notice %></div><% end %>
+          <% if alert.present? %><div class="alert error"><%= alert %></div><% end %>
+        </div>
+      <% end %>
+      <%= yield %>
+    </main>
+
+    <nav class="bottomnav">
+      <%= link_to dashboard_path, class: (current_page?(dashboard_path) ? "active" : "") do %><span class="nav-icon">⌂</span><span>Главная</span><% end %>
+      <%= link_to expenses_path, class: (current_page?(expenses_path) ? "active" : "") do %><span class="nav-icon">−</span><span>Расходы</span><% end %>
+      <%= link_to incomes_path, class: (current_page?(incomes_path) ? "active" : "") do %><span class="nav-icon">+</span><span>Доходы</span><% end %>
+      <%= link_to reports_path, class: (current_page?(reports_path) ? "active" : "") do %><span class="nav-icon">◔</span><span>Отчёты</span><% end %>
+    </nav>
+  </div>
+</body>
+</html>
