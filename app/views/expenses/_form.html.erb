@@ -1,0 +1,48 @@
+<% if @expense.errors.any? %>
+  <div class="form-errors">
+    <strong>Не удалось сохранить расход:</strong>
+    <ul><% @expense.errors.full_messages.each do |msg| %><li><%= msg %></li><% end %></ul>
+  </div>
+<% end %>
+
+<%= form_with model: @expense, class: "form" do |f| %>
+  <div class="grid two">
+    <label>Сумма
+      <%= f.number_field :amount, step: "0.01", min: "0.01", required: true, placeholder: "0.00" %>
+    </label>
+    <label>Дата
+      <%= f.date_field :spent_on, required: true %>
+    </label>
+  </div>
+
+  <label>Категория
+    <%= f.collection_select :category_id, @categories, :id, :name, { prompt: "Выберите категорию" }, { required: true } %>
+  </label>
+
+  <div class="grid two">
+    <label>Счёт
+      <%= f.collection_select :account_id, @accounts, :id, :display_name, { prompt: "Выберите счёт" }, { required: true } %>
+    </label>
+    <label>Способ оплаты
+      <%= f.collection_select :payment_method_id, @payment_methods, :id, :name, { prompt: "Выберите способ" }, { required: true } %>
+    </label>
+  </div>
+
+  <div class="grid two">
+    <label>Контрагент / магазин (необязательно)
+      <%= f.collection_select :merchant_id, @merchants, :id, :name, { include_blank: "— не выбран —" }, {} %>
+    </label>
+    <label>Теги (можно выбрать несколько)
+      <%= f.collection_select :tag_ids, @tags, :id, :name, {}, { multiple: true, size: 4 } %>
+    </label>
+  </div>
+
+  <label>Описание
+    <%= f.text_field :description, placeholder: "Например: продукты в магазине" %>
+  </label>
+
+  <div class="form-actions">
+    <%= link_to "Отмена", expenses_path, class: "btn ghost" %>
+    <%= f.submit(@expense.new_record? ? "Сохранить расход" : "Обновить расход", class: "btn primary") %>
+  </div>
+<% end %>

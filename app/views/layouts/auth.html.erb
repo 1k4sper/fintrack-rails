@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinTrack — Вход</title>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand" style="margin-bottom:10px;">
+          <span class="brand-mark">₽</span>
+          <span>FinTrack</span>
+        </div>
+        <p class="muted" style="margin:0;">Учёт личных финансов: расходы, доходы, бюджеты и отчёты.</p>
+      </div>
+
+      <% if notice.present? %><div class="alert success" style="margin-bottom:14px;"><%= notice %></div><% end %>
+      <% if alert.present? %><div class="alert error" style="margin-bottom:14px;"><%= alert %></div><% end %>
+
+      <%= yield %>
+    </div>
+    <div class="auth-foot">FinTrack • Ruby on Rails • учебный проект</div>
+  </div>
+</body>
+</html>

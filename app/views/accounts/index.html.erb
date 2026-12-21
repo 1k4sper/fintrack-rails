@@ -1,0 +1,23 @@
+<div class="page">
+  <div class="page-head"><div><h1>Счета</h1><p class="muted">Кошельки, карты и банковские счета (валюта показывается названием/кодом).</p></div><%= link_to "+ Новый счёт", new_account_path, class: "btn primary" %></div>
+  <div class="card table-card">
+    <% if @accounts.any? %>
+      <table class="table">
+        <thead><tr><th>Название</th><th>Тип</th><th>Валюта</th><th class="text-right">Баланс</th><th></th></tr></thead>
+        <tbody>
+          <% @accounts.each do |a| %>
+            <tr>
+              <td data-label="Название"><%= a.name %></td>
+              <td data-label="Тип"><%= a.type_label %></td>
+              <td data-label="Валюта"><%= a.currency.name %> (<%= a.currency.code %>)</td>
+              <td data-label="Баланс" class="text-right nowrap"><%= money(a.balance, a.currency.code) %></td>
+              <td data-label="Действия"><div class="actions"><%= link_to "Изменить", edit_account_path(a), class: "btn ghost small" %><%= button_to "Удалить", account_path(a), method: :delete, class: "btn ghost small danger", form: { data: { turbo_confirm: "Удалить счёт?" }, style: "display:inline" } %></div></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <div class="empty">Счетов пока нет. <%= link_to "Создать счёт", new_account_path, class: "link" %></div>
+    <% end %>
+  </div>
+</div>

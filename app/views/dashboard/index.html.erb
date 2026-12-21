@@ -1,0 +1,128 @@
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Главная</h1>
+      <p class="muted">Сводка за <%= month_name(@month_start) %></p>
+    </div>
+    <div class="toolbar">
+      <%= link_to "+ Расход", new_expense_path, class: "btn primary" %>
+      <%= link_to "+ Доход", new_income_path, class: "btn ghost" %>
+    </div>
+  </div>
+
+  <div class="grid cards">
+    <div class="card stat">
+      <div class="stat-label">Доходы за месяц</div>
+      <strong style="color:var(--success)"><%= money(@incomes_total, current_user.default_currency&.code || "RUB") %></strong>
+      <span class="muted small">Все поступления</span>
+    </div>
+    <div class="card stat">
+      <div class="stat-label">Расходы за месяц</div>
+      <strong style="color:var(--danger)"><%= money(@expenses_total, current_user.default_currency&.code || "RUB") %></strong>
+      <span class="muted small">Все траты</span>
+    </div>
+    <div class="card stat">
+      <div class="stat-label">Баланс за месяц</div>
+      <strong><%= money(@balance, current_user.default_currency&.code || "RUB") %></strong>
+      <span class="muted small">Доходы минус расходы</span>
+    </div>
+    <div class="card stat">
+      <div class="stat-label">Операций</div>
+      <strong><%= @operations_count %></strong>
+      <span class="muted small">Расходов в этом месяце</span>
+    </div>
+  </div>
+
+  <div class="grid two">
+    <div class="card">
+      <div class="chart-head">
+        <h2>Расходы по категориям</h2>
+        <span class="muted small">текущий месяц</span>
+      </div>
+      <% if @by_category.any? %>
+        <table class="table-simple">
+          <thead><tr><th>Категория</th><th class="text-right">Сумма</th></tr></thead>
+          <tbody>
+            <% max = @by_category.map { |x| x[:sum].to_f }.max.to_f %>
+            <% @by_category.each do |row| %>
+              <tr>
+                <td>
+                  <span class="color-dot" style="background:<%= row[:color].presence || '#6366f1' %>"></span>
+                  <%= row[:name] %>
+                  <div class="progress mt-8" style="height:6px;"><div class="bar" style="width:<%= max > 0 ? ((row[:sum].to_f / max) * 100).round : 0 %>%; background:<%= row[:color].presence || '#6366f1' %>"></div></div>
+                </td>
+                <td class="text-right nowrap"><%= money(row[:sum], current_user.default_currency&.code || "RUB") %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% else %>
+        <div class="empty">Пока нет расходов за этот месяц.</div>
+      <% end %>
+    </div>
+
+    <div class="card">
+      <div class="chart-head">
+        <h2>Бюджеты</h2>
+        <%= link_to "Все бюджеты", budgets_path, class: "link small" %>
+      </div>
+      <% if @budget_alerts.any? %>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <% @budget_alerts.each do |item| %>
+            <% b = item[:budget]; spent = item[:spent]; pct = b.limit_amount.to_f > 0 ? [(spent.to_f / b.limit_amount.to_f * 100).round, 100].min : 0 %>
+            <div>
+              <div style="display:flex; justify-content:space-between; gap:10px; font-size:14px;">
+                <strong><%= b.category.name %></strong>
+                <span class="muted"><%= money(spent, b.currency.code) %> / <%= money(b.limit_amount, b.currency.code) %></span>
+              </div>
+              <div class="progress mt-8"><div class="bar <%= item[:over] ? 'danger' : '' %>" style="width:<%= pct %>%"></div></div>
+              <% if item[:over] %><div class="small" style="color:var(--danger); margin-top:6px;">Лимит превышен</div><% end %>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="empty">Бюджеты на этот месяц не заданы. <%= link_to "Добавить", new_budget_path, class: "link" %></div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="card table-card">
+    <div class="card-pad" style="padding-bottom:0;">
+      <div class="chart-head">
+        <h2>Последние расходы</h2>
+        <%= link_to "Все расходы", expenses_path, class: "link small" %>
+      </div>
+    </div>
+    <% if @recent_expenses.any? %>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Дата</th>
+            <th>Категория</th>
+            <th>Описание / контрагент</th>
+            <th>Счёт</th>
+            <th>Способ оплаты</th>
+            <th class="text-right">Сумма</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @recent_expenses.each do |e| %>
+            <tr>
+              <td data-label="Дата"><%= ru_date(e.spent_on) %></td>
+              <td data-label="Категория"><span class="color-dot" style="background:<%= e.category.color %>"></span><%= e.category.name %></td>
+              <td data-label="Описание">
+                <%= e.description.presence || "—" %>
+                <% if e.merchant %><div class="small muted"><%= e.merchant.name %></div><% end %>
+              </td>
+              <td data-label="Счёт"><%= e.account.name %></td>
+              <td data-label="Оплата"><%= e.payment_method.name %></td>
+              <td data-label="Сумма" class="text-right nowrap"><strong><%= money(e.amount, e.currency.code) %></strong></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <div class="empty">Расходов пока нет. <%= link_to "Добавить первый расход", new_expense_path, class: "link" %></div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<h1>Регистрация</h1>
+<p class="muted" style="margin-bottom:18px;">Создайте аккаунт — и начните вести учёт.</p>
+
+<% if @user.errors.any? %>
+  <div class="form-errors">
+    <strong>Проверьте данные:</strong>
+    <ul>
+      <% @user.errors.full_messages.each do |msg| %><li><%= msg %></li><% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: @user, url: register_path, class: "form" do |f| %>
+  <label>Имя
+    <%= f.text_field :name, required: true, placeholder: "Иван" %>
+  </label>
+  <label>Email
+    <%= f.email_field :email, required: true, placeholder: "you@example.com" %>
+  </label>
+  <label>Пароль
+    <%= f.password_field :password, required: true, placeholder: "Минимум 6 символов" %>
+  </label>
+  <label>Подтверждение пароля
+    <%= f.password_field :password_confirmation, required: true, placeholder: "Повторите пароль" %>
+  </label>
+  <%= f.submit "Создать аккаунт", class: "btn primary wide" %>
+<% end %>
+
+<p class="muted" style="margin-top:16px;">Уже есть аккаунт? <%= link_to "Войти", login_path, class: "link" %></p>

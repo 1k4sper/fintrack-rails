@@ -1,0 +1,18 @@
+<div class="page">
+  <div class="page-head"><div><h1>Способы оплаты</h1><p class="muted">Справочник способов оплаты (наличные, карта, перевод и т.д.).</p></div><%= link_to "+ Добавить", new_payment_method_path, class: "btn primary" %></div>
+  <div class="card table-card">
+    <% if @payment_methods.any? %>
+      <table class="table"><thead><tr><th>Название</th><th>Статус</th><th></th></tr></thead><tbody>
+        <% @payment_methods.each do |pm| %>
+          <tr>
+            <td data-label="Название"><%= pm.name %></td>
+            <td data-label="Статус"><%= bool_badge(pm.active, true_text: "Активен", false_text: "Выключен") %></td>
+            <td data-label="Действия"><div class="actions"><%= link_to "Изменить", edit_payment_method_path(pm), class: "btn ghost small" %><%= button_to "Удалить", payment_method_path(pm), method: :delete, class: "btn ghost small danger", form: { data: { turbo_confirm: "Удалить способ оплаты?" }, style: "display:inline" } %></div></td>
+          </tr>
+        <% end %>
+      </tbody></table>
+    <% else %>
+      <div class="empty">Способов оплаты пока нет.</div>
+    <% end %>
+  </div>
+</div>

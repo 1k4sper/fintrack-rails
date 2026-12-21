@@ -1,0 +1,14 @@
+<div class="page">
+  <div class="page-head"><div><h1>Контрагенты / магазины</h1><p class="muted">Справочник мест и получателей платежей.</p></div><%= link_to "+ Добавить", new_merchant_path, class: "btn primary" %></div>
+  <div class="card table-card">
+    <% if @merchants.any? %>
+      <table class="table"><thead><tr><th>Название</th><th></th></tr></thead><tbody>
+        <% @merchants.each do |m| %>
+          <tr><td data-label="Название"><%= m.name %></td><td data-label="Действия"><div class="actions"><%= link_to "Изменить", edit_merchant_path(m), class: "btn ghost small" %><%= button_to "Удалить", merchant_path(m), method: :delete, class: "btn ghost small danger", form: { data: { turbo_confirm: "Удалить контрагента?" }, style: "display:inline" } %></div></td></tr>
+        <% end %>
+      </tbody></table>
+    <% else %>
+      <div class="empty">Контрагентов пока нет.</div>
+    <% end %>
+  </div>
+</div>

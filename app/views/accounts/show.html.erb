@@ -1,0 +1,5 @@
+<div class="page narrow"><div class="page-head"><div><h1><%= @account.name %></h1></div><div class="toolbar"><%= link_to "Изменить", edit_account_path(@account), class: "btn primary" %><%= link_to "Назад", accounts_path, class: "btn ghost" %></div></div><div class="card"><div class="details">
+<div class="label">Тип</div><div class="value"><%= @account.type_label %></div>
+<div class="label">Валюта</div><div class="value"><%= @account.currency.name %> (<%= @account.currency.code %>)</div>
+<div class="label">Баланс</div><div class="value"><%= money(@account.balance, @account.currency.code) %></div>
+</div></div></div>

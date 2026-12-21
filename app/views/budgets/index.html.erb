@@ -1,0 +1,26 @@
+<div class="page">
+  <div class="page-head"><div><h1>Бюджеты</h1><p class="muted">Лимиты расходов по категориям на месяц.</p></div><%= link_to "+ Новый бюджет", new_budget_path, class: "btn primary" %></div>
+  <div class="card table-card">
+    <% if @budgets.any? %>
+      <table class="table">
+        <thead><tr><th>Месяц</th><th>Категория</th><th>Лимит</th><th>Потрачено</th><th>Статус</th><th></th></tr></thead>
+        <tbody>
+          <% @budgets.each do |b| %>
+            <% spent = b.spent_amount %>
+            <% over = spent > b.limit_amount %>
+            <tr>
+              <td data-label="Месяц"><%= b.period_month.strftime("%m.%Y") %></td>
+              <td data-label="Категория"><span class="color-dot" style="background:<%= b.category.color %>"></span><%= b.category.name %></td>
+              <td data-label="Лимит" class="nowrap"><%= money(b.limit_amount, b.currency.code) %></td>
+              <td data-label="Потрачено" class="nowrap"><%= money(spent, b.currency.code) %></td>
+              <td data-label="Статус"><%= over ? '<span class="badge red">Превышен</span>'.html_safe : '<span class="badge green">В норме</span>'.html_safe %></td>
+              <td data-label="Действия"><div class="actions"><%= link_to "Изменить", edit_budget_path(b), class: "btn ghost small" %><%= button_to "Удалить", budget_path(b), method: :delete, class: "btn ghost small danger", form: { data: { turbo_confirm: "Удалить бюджет?" }, style: "display:inline" } %></div></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <div class="empty">Бюджеты не заданы. <%= link_to "Создать бюджет", new_budget_path, class: "link" %></div>
+    <% end %>
+  </div>
+</div>

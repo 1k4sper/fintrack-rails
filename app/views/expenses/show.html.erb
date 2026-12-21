@@ -1,0 +1,25 @@
+<div class="page narrow">
+  <div class="page-head">
+    <div>
+      <h1>Расход</h1>
+      <p class="muted">Подробности операции.</p>
+    </div>
+    <div class="toolbar">
+      <%= link_to "Изменить", edit_expense_path(@expense), class: "btn primary" %>
+      <%= link_to "Назад", expenses_path, class: "btn ghost" %>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="details">
+      <div class="label">Дата</div><div class="value"><%= ru_date(@expense.spent_on) %></div>
+      <div class="label">Сумма</div><div class="value"><%= money(@expense.amount, @expense.currency.code) %></div>
+      <div class="label">Категория</div><div class="value"><%= @expense.category.name %></div>
+      <div class="label">Счёт</div><div class="value"><%= @expense.account.name %> (<%= @expense.account.currency.code %>)</div>
+      <div class="label">Способ оплаты</div><div class="value"><%= @expense.payment_method.name %></div>
+      <div class="label">Контрагент</div><div class="value"><%= @expense.merchant&.name || "—" %></div>
+      <div class="label">Теги</div><div class="value"><%= @expense.tags.any? ? @expense.tags.map(&:name).join(", ") : "—" %></div>
+      <div class="label">Описание</div><div class="value"><%= @expense.description.presence || "—" %></div>
+    </div>
+  </div>
+</div>

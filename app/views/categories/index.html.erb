@@ -1,0 +1,30 @@
+<div class="page">
+  <div class="page-head">
+    <div><h1>Категории</h1><p class="muted">Справочник категорий расходов и доходов. В операциях отображается название, а не код.</p></div>
+    <%= link_to "+ Новая категория", new_category_path, class: "btn primary" %>
+  </div>
+  <div class="card table-card">
+    <% if @categories.any? %>
+      <table class="table">
+        <thead><tr><th>Название</th><th>Тип</th><th>Цвет</th><th></th></tr></thead>
+        <tbody>
+          <% @categories.each do |c| %>
+            <tr>
+              <td data-label="Название"><span class="color-dot" style="background:<%= c.color %>"></span><%= c.name %></td>
+              <td data-label="Тип"><%= c.kind == "income" ? '<span class="badge green">Доход</span>'.html_safe : '<span class="badge blue">Расход</span>'.html_safe %></td>
+              <td data-label="Цвет"><span class="muted small"><%= c.color %></span></td>
+              <td data-label="Действия">
+                <div class="actions">
+                  <%= link_to "Изменить", edit_category_path(c), class: "btn ghost small" %>
+                  <%= button_to "Удалить", category_path(c), method: :delete, class: "btn ghost small danger", form: { data: { turbo_confirm: "Удалить категорию?" }, style: "display:inline" } %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <div class="empty">Категорий пока нет. <%= link_to "Создать", new_category_path, class: "link" %></div>
+    <% end %>
+  </div>
+</div>

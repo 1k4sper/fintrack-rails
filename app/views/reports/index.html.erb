@@ -1,0 +1,80 @@
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Отчёты</h1>
+      <p class="muted">Аналитика расходов за выбранный период.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <%= form_with url: reports_path, method: :get, class: "inline-form" do %>
+      <label>Период с
+        <%= date_field_tag :from, @from %>
+      </label>
+      <label>Период по
+        <%= date_field_tag :to, @to %>
+      </label>
+      <div class="actions">
+        <%= submit_tag "Показать", class: "btn primary" %>
+        <%= link_to "Сбросить", reports_path, class: "btn ghost" %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="grid cards">
+    <div class="card stat"><div class="stat-label">Сумма расходов</div><strong><%= money(@total, current_user.default_currency&.code || "RUB") %></strong></div>
+    <div class="card stat"><div class="stat-label">Количество операций</div><strong><%= @count %></strong></div>
+    <div class="card stat"><div class="stat-label">Средний расход</div><strong><%= money(@average, current_user.default_currency&.code || "RUB") %></strong></div>
+    <div class="card stat"><div class="stat-label">Период</div><strong style="font-size:18px"><%= ru_date(@from) %> — <%= ru_date(@to) %></strong></div>
+  </div>
+
+  <div class="grid two">
+    <div class="card">
+      <div class="chart-head"><h2>По категориям</h2></div>
+      <% if @by_category.any? %>
+        <table class="table-simple">
+          <thead><tr><th>Категория</th><th class="text-right">Сумма</th></tr></thead>
+          <tbody>
+            <% @by_category.each do |name, sum| %>
+              <tr><td><%= name %></td><td class="text-right nowrap"><%= money(sum, current_user.default_currency&.code || "RUB") %></td></tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% else %>
+        <div class="empty">Нет данных.</div>
+      <% end %>
+    </div>
+
+    <div class="card">
+      <div class="chart-head"><h2>По способам оплаты</h2></div>
+      <% if @by_payment.any? %>
+        <table class="table-simple">
+          <thead><tr><th>Способ оплаты</th><th class="text-right">Сумма</th></tr></thead>
+          <tbody>
+            <% @by_payment.each do |name, sum| %>
+              <tr><td><%= name %></td><td class="text-right nowrap"><%= money(sum, current_user.default_currency&.code || "RUB") %></td></tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% else %>
+        <div class="empty">Нет данных.</div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chart-head"><h2>По дням</h2></div>
+    <% if @by_day.any? %>
+      <table class="table-simple">
+        <thead><tr><th>Дата</th><th class="text-right">Сумма</th></tr></thead>
+        <tbody>
+          <% @by_day.each do |day, sum| %>
+            <tr><td><%= ru_date(day) %></td><td class="text-right nowrap"><%= money(sum, current_user.default_currency&.code || "RUB") %></td></tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <div class="empty">Нет данных за выбранный период.</div>
+    <% end %>
+  </div>
+</div>

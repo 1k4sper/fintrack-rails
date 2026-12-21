@@ -1,0 +1,82 @@
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Расходы</h1>
+      <p class="muted">Все траты с фильтрами по категории, счёту и периоду.</p>
+    </div>
+    <%= link_to "+ Добавить расход", new_expense_path, class: "btn primary" %>
+  </div>
+
+  <div class="card">
+    <%= form_with url: expenses_path, method: :get, class: "filters-rails" do %>
+      <label>Поиск
+        <%= text_field_tag :q, params[:q], placeholder: "Описание или контрагент" %>
+      </label>
+      <label>Категория
+        <%= select_tag :category_id, options_from_collection_for_select(@categories, :id, :name, params[:category_id]), include_blank: "Все категории" %>
+      </label>
+      <label>Счёт
+        <%= select_tag :account_id, options_from_collection_for_select(@accounts, :id, :name, params[:account_id]), include_blank: "Все счета" %>
+      </label>
+      <label>Способ оплаты
+        <%= select_tag :payment_method_id, options_from_collection_for_select(@payment_methods, :id, :name, params[:payment_method_id]), include_blank: "Все способы" %>
+      </label>
+      <label>С даты
+        <%= date_field_tag :from, params[:from] %>
+      </label>
+      <label>По дату
+        <%= date_field_tag :to, params[:to] %>
+      </label>
+      <div class="filter-buttons" style="grid-column: 1 / -1;">
+        <%= submit_tag "Фильтровать", class: "btn primary small" %>
+        <%= link_to "Сбросить", expenses_path, class: "btn ghost small" %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="card table-card">
+    <% if @expenses.any? %>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Дата</th>
+            <th>Категория</th>
+            <th>Описание</th>
+            <th>Счёт</th>
+            <th>Оплата</th>
+            <th>Контрагент</th>
+            <th class="text-right">Сумма</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @expenses.each do |expense| %>
+            <tr>
+              <td data-label="Дата"><%= ru_date(expense.spent_on) %></td>
+              <td data-label="Категория"><span class="color-dot" style="background:<%= expense.category.color %>"></span><%= expense.category.name %></td>
+              <td data-label="Описание">
+                <%= expense.description.presence || "—" %>
+                <% if expense.tags.any? %>
+                  <div class="small muted"><%= expense.tags.map { |t| "##{t.name}" }.join(" ") %></div>
+                <% end %>
+              </td>
+              <td data-label="Счёт"><%= expense.account.name %></td>
+              <td data-label="Оплата"><%= expense.payment_method.name %></td>
+              <td data-label="Контрагент"><%= expense.merchant&.name || "—" %></td>
+              <td data-label="Сумма" class="text-right nowrap"><strong><%= money(expense.amount, expense.currency.code) %></strong></td>
+              <td data-label="Действия">
+                <div class="actions">
+                  <%= link_to "Открыть", expense_path(expense), class: "btn ghost small" %>
+                  <%= link_to "Изменить", edit_expense_path(expense), class: "btn ghost small" %>
+                  <%= button_to "Удалить", expense_path(expense), method: :delete, class: "btn ghost small danger", form: { data: { turbo_confirm: "Удалить расход?" }, style: "display:inline" } %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <div class="empty">Расходы не найдены. <%= link_to "Добавить расход", new_expense_path, class: "link" %></div>
+    <% end %>
+  </div>
+</div>

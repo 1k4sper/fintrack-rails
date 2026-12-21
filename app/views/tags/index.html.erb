@@ -1,0 +1,14 @@
+<div class="page">
+  <div class="page-head"><div><h1>Теги</h1><p class="muted">Метки для расходов (например: отпуск, семья, работа).</p></div><%= link_to "+ Новый тег", new_tag_path, class: "btn primary" %></div>
+  <div class="card table-card">
+    <% if @tags.any? %>
+      <table class="table"><thead><tr><th>Название</th><th></th></tr></thead><tbody>
+        <% @tags.each do |t| %>
+          <tr><td data-label="Название">#<%= t.name %></td><td data-label="Действия"><div class="actions"><%= link_to "Изменить", edit_tag_path(t), class: "btn ghost small" %><%= button_to "Удалить", tag_path(t), method: :delete, class: "btn ghost small danger", form: { data: { turbo_confirm: "Удалить тег?" }, style: "display:inline" } %></div></td></tr>
+        <% end %>
+      </tbody></table>
+    <% else %>
+      <div class="empty">Тегов пока нет.</div>
+    <% end %>
+  </div>
+</div>

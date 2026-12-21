@@ -1,0 +1,47 @@
+<div class="page">
+  <div class="page-head">
+    <div><h1>Доходы</h1><p class="muted">Поступления по счетам и категориям.</p></div>
+    <%= link_to "+ Добавить доход", new_income_path, class: "btn primary" %>
+  </div>
+  <div class="card">
+    <%= form_with url: incomes_path, method: :get, class: "inline-form" do %>
+      <label>Категория
+        <%= select_tag :category_id, options_from_collection_for_select(@categories, :id, :name, params[:category_id]), include_blank: "Все категории" %>
+      </label>
+      <label>Счёт
+        <%= select_tag :account_id, options_from_collection_for_select(@accounts, :id, :name, params[:account_id]), include_blank: "Все счета" %>
+      </label>
+      <div class="actions">
+        <%= submit_tag "Фильтровать", class: "btn primary small" %>
+        <%= link_to "Сбросить", incomes_path, class: "btn ghost small" %>
+      </div>
+    <% end %>
+  </div>
+  <div class="card table-card">
+    <% if @incomes.any? %>
+      <table class="table">
+        <thead><tr><th>Дата</th><th>Категория</th><th>Источник</th><th>Счёт</th><th>Описание</th><th class="text-right">Сумма</th><th></th></tr></thead>
+        <tbody>
+          <% @incomes.each do |income| %>
+            <tr>
+              <td data-label="Дата"><%= ru_date(income.received_on) %></td>
+              <td data-label="Категория"><span class="color-dot" style="background:<%= income.category.color %>"></span><%= income.category.name %></td>
+              <td data-label="Источник"><%= income.source.presence || "—" %></td>
+              <td data-label="Счёт"><%= income.account.name %></td>
+              <td data-label="Описание"><%= income.description.presence || "—" %></td>
+              <td data-label="Сумма" class="text-right nowrap"><strong style="color:var(--success)"><%= money(income.amount, income.currency.code) %></strong></td>
+              <td data-label="Действия">
+                <div class="actions">
+                  <%= link_to "Изменить", edit_income_path(income), class: "btn ghost small" %>
+                  <%= button_to "Удалить", income_path(income), method: :delete, class: "btn ghost small danger", form: { data: { turbo_confirm: "Удалить доход?" }, style: "display:inline" } %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <div class="empty">Доходов пока нет. <%= link_to "Добавить доход", new_income_path, class: "link" %></div>
+    <% end %>
+  </div>
+</div>

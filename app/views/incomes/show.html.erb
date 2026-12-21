@@ -1,0 +1,8 @@
+<div class="page narrow"><div class="page-head"><div><h1>Доход</h1></div><div class="toolbar"><%= link_to "Изменить", edit_income_path(@income), class: "btn primary" %><%= link_to "Назад", incomes_path, class: "btn ghost" %></div></div><div class="card"><div class="details">
+<div class="label">Дата</div><div class="value"><%= ru_date(@income.received_on) %></div>
+<div class="label">Сумма</div><div class="value"><%= money(@income.amount, @income.currency.code) %></div>
+<div class="label">Категория</div><div class="value"><%= @income.category.name %></div>
+<div class="label">Счёт</div><div class="value"><%= @income.account.name %></div>
+<div class="label">Источник</div><div class="value"><%= @income.source.presence || "—" %></div>
+<div class="label">Описание</div><div class="value"><%= @income.description.presence || "—" %></div>
+</div></div></div>
