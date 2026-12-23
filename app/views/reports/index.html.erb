@@ -4,6 +4,7 @@
       <h1>Отчёты</h1>
       <p class="muted">Аналитика расходов за выбранный период.</p>
     </div>
+    <%= link_to "Скачать CSV", reports_export_path(from: @from, to: @to), class: "btn ghost" %>
   </div>
 
   <div class="card">

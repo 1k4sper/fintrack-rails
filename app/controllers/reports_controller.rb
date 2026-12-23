@@ -1,5 +1,30 @@
+require "csv"
+
 class ReportsController < ApplicationController
   before_action :require_login!
+
+  def export
+    from = parse_date(params[:from]) || Date.current.beginning_of_month
+    to = parse_date(params[:to]) || Date.current.end_of_month
+
+    items = current_user.expenses
+                        .includes(:category, :account, :payment_method, :merchant, :currency, :tags)
+                        .where(spent_on: from..to)
+                        .recent_first
+
+    csv = CSV.generate(headers: true, col_sep: ";") do |file|
+      file << ["Дата", "Сумма", "Валюта", "Категория", "Счёт", "Способ оплаты", "Контрагент", "Теги", "Описание"]
+      items.each do |e|
+        file << [
+          e.spent_on, e.amount, e.currency.code, e.category.name, e.account.name,
+          e.payment_method.name, e.merchant&.name, e.tags.map(&:name).join(", "), e.description
+        ]
+      end
+    end
+
+    send_data "\uFEFF#{csv}", filename: "fintrack-expenses-#{from}-#{to}.csv",
+                             type: "text/csv; charset=utf-8", disposition: "attachment"
+  end
 
   def index
     @from = parse_date(params[:from]) || Date.current.beginning_of_month

@@ -10,6 +10,7 @@ Rails.application.routes.draw do
 
   get "dashboard", to: "dashboard#index"
   get "reports", to: "reports#index"
+  get "reports/export", to: "reports#export"
 
   resources :expenses
   resources :incomes
